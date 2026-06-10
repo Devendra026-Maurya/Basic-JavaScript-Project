@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Unit Converter</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="unit.css">
+
+</head>
+
+<body>
+
+    <div class="box">
+        <h2>All Unit Converter</h2>
+
+        <select id="type">
+            <option value="length">Length</option>
+            <option value="weight">Weight</option>
+            <option value="temp">Temperature</option>
+            <option value="time">Time</option>
+            <option value="area">Area</option>
+            <option value="volume">Volume</option>
+            <option value="speed">Speed</option>
+        </select>
+
+        <input type="number" id="value" placeholder="Enter value">
+
+        <select id="from"></select>
+        <select id="to"></select>
+
+        <button onclick="convert()">Convert</button>
+
+        <div id="result"></div>
+    </div>
+
+    <script>
+
+
+        const units = {
+            length: ["Meter", "Kilometer", "Centimeter", "Millimeter", "Inch", "Foot", "Yard", "Mile"],
+            weight: ["Kilogram", "Gram", "Milligram", "Pound", "Ounce"],
+            temp: ["Celsius", "Fahrenheit", "Kelvin"],
+            time: ["Second", "Minute", "Hour", "Day"],
+            area: ["SquareMeter", "SquareKilometer", "SquareFoot", "Acre"],
+            volume: ["Liter", "Milliliter", "Gallon", "Pint"],
+            speed: ["MeterPerSecond", "KmPerHour", "MilePerHour"]
+        };
+
+
+        document.getElementById("type").addEventListener("change", loadUnits);
+
+        function loadUnits() {
+            const type = document.getElementById("type").value;
+            const from = document.getElementById("from");
+            const to = document.getElementById("to");
+
+            from.innerHTML = "";
+            to.innerHTML = "";
+
+            units[type].forEach(u => {
+                from.innerHTML += `<option>${u}</option>`;
+                to.innerHTML += `<option>${u}</option>`;
+            });
+        }
+
+
+        loadUnits();
+
+        function convert() {
+            const type = document.getElementById("type").value;
+            let val = parseFloat(document.getElementById("value").value);
+            const from = document.getElementById("from").value;
+            const to = document.getElementById("to").value;
+
+            if (isNaN(val)) {
+                document.getElementById("result").innerText = "Enter a valid number!";
+                return;
+            }
+
+            let result = 0;
+
+
+            if (type === "length") {
+                const factor = {
+                    Meter: 1, Kilometer: 1000, Centimeter: 0.01, Millimeter: 0.001,
+                    Inch: 0.0254, Foot: 0.3048, Yard: 0.9144, Mile: 1609.34
+                };
+                result = val * factor[from] / factor[to];
+            }
+
+
+            else if (type === "weight") {
+                const factor = {
+                    Kilogram: 1, Gram: 0.001, Milligram: 0.000001,
+                    Pound: 0.453592, Ounce: 0.0283495
+                };
+                result = val * factor[from] / factor[to];
+            }
+
+
+            else if (type === "temp") {
+                if (from === "Celsius" && to === "Fahrenheit") result = val * 9 / 5 + 32;
+                else if (from === "Fahrenheit" && to === "Celsius") result = (val - 32) * 5 / 9;
+                else if (from === "Celsius" && to === "Kelvin") result = val + 273.15;
+                else if (from === "Kelvin" && to === "Celsius") result = val - 273.15;
+                else if (from === "Fahrenheit" && to === "Kelvin") result = (val - 32) * 5 / 9 + 273.15;
+                else if (from === "Kelvin" && to === "Fahrenheit") result = (val - 273.15) * 9 / 5 + 32;
+                else result = val;
+            }
+
+
+            else if (type === "time") {
+                const factor = {
+                    Second: 1, Minute: 60, Hour: 3600, Day: 86400
+                };
+                result = val * factor[from] / factor[to];
+            }
+
+
+            else if (type === "area") {
+                const factor = {
+                    SquareMeter: 1,
+                    SquareKilometer: 1_000_000,
+                    SquareFoot: 0.092903,
+                    Acre: 4046.86
+                };
+                result = val * factor[from] / factor[to];
+            }
+
+
+            else if (type === "volume") {
+                const factor = {
+                    Liter: 1,
+                    Milliliter: 0.001,
+                    Gallon: 3.78541,
+                    Pint: 0.473176
+                };
+                result = val * factor[from] / factor[to];
+            }
+
+
+            else if (type === "speed") {
+                const factor = {
+                    MeterPerSecond: 1,
+                    KmPerHour: 1000 / 3600,
+                    MilePerHour: 1609.34 / 3600
+                };
+                result = val * factor[from] / factor[to];
+            }
+
+            document.getElementById("result").innerText = `Result: ${result}`;
+        }
+
+    </script>
+
+</body>
+
+</html>

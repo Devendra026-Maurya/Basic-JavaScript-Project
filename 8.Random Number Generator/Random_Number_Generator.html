@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Random Number</title>
+</head>
+<body style="text-align:center; margin-top:100px;">
+
+    <h2 id="result">0</h2>
+    <button onclick="generate()">Generate Number</button>
+
+    <script>
+        function generate() {
+            let rnum = Math.floor(Math.random() * 100); 
+            document.getElementById("result").innerText = rnum;
+        }
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,140 @@
+* {
+    box-sizing: border-box;
+    font-family: sans-serif;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    background: #ddd;
+}
+
+#container {
+    width: 75%;
+    background: white;
+    min-height: 100vh;
+    margin: 0 auto;
+    border-left: 15px solid tomato;
+    border-right: 15px solid tomato;
+    padding: 30px 24px;
+    overflow-x: hidden;
+}
+
+#title {
+    padding: 0;
+    margin: 0;
+    text-align: center;
+}
+
+#form-card {
+    width: 100%;
+    box-shadow: 0 0 5px 5px rgba(0, 0, 0, 0.2);
+    border-radius: 10px;
+    margin: 24px 0;
+    padding: 24px;
+}
+
+#marksheet-form {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+
+
+}
+
+#horizontal {
+    display: flex;
+    gap: 24px;
+}
+
+#form-group {
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+    gap: 6px;
+
+
+}
+
+#marksheet-form label {
+    font-size: 18px;
+    font-weight: bold;
+}
+
+#marksheet-form input, #gender-input{
+    border: 1px solid #ccc;
+    padding: 10px 14px;
+    flex-grow: 1;
+}
+
+#dynamic-area {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+#add-subject {
+    border: none;
+    background: dodgerblue;
+    color: white;
+    font-weight: bold;
+    font-size: 15px;
+    width: fit-content;
+    padding: 15px 25px;
+    border-radius: 5px;
+}
+
+table {
+    margin: 10px 0;
+
+}
+
+th,
+td {
+    border: 1px solid #ccc;
+    padding: 8px;
+}
+
+#generate {
+    border: none;
+    background: purple;
+    color: white;
+    font-weight: bold;
+    font-size: 15px;
+    width: fit-content;
+    padding: 15px 25px;
+    border-radius: 5px;
+    margin-left: auto;
+    cursor: pointer;
+}
+
+#school-name {
+    padding: 0;
+    margin: 0;
+    margin-bottom: 10px;
+
+
+}
+
+#copyright {
+    text-align: center;
+    margin-top: 20px;
+    font-size: 20px;
+}
+
+#warn {
+    display: block;
+    text-align: center;
+
+}
+
+.delete-button{
+    border:none;
+    background: rgb(57, 64, 198);
+    color: white;
+    width: 40px;
+    height: 40px;
+    border-radius: 5px;
+
+
+}

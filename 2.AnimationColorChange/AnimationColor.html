@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AnimationColor</title>
+    <style>
+        body {
+            height: 100vh;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: red;
+        }
+
+        button {
+            width: 200px;
+            height: 60px;
+            border: none;
+            background-color: firebrick;
+            color: white;
+            box-shadow: 0 0 5px 5px greenyellow;
+            border-radius: 8px;
+            cursor: pointer;
+            z-index: 1;
+            font-size: 1.2rem;
+            font-weight: bold;
+            transition: transform 0.1s ease;
+        }
+
+        button:active {
+            transform: scale(0.97);
+        }
+
+        @keyframes colorChange {
+            0% {
+                background-color: orange;
+            }
+
+            25% {
+                background-color: yellow;
+            }
+
+            50% {
+                background-color: blue;
+            }
+
+            75% {
+                background-color: green;
+            }
+
+            100% {
+                background-color: pink;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <button onclick="Startanimate()">Animate Color</button>
+
+    <script>
+        function Startanimate() {
+            document.body.style.animationName = "colorChange";
+            document.body.style.animationDuration = "1s";
+            document.body.style.animationIterationCount = "infinite";
+        }
+    </script>
+</body>
+
+</html>

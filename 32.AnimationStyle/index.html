@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Animation Styles</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+</head>
+
+<body>
+    <div id="container">
+        <div id="section">
+            <h1 id="title">Animate.css</h1>
+            <p id="desc">Just-add-water CSS animations</p>
+        </div>
+        <div id="sidenav">
+            <button onclick="darkmode()" id="toggle-btn">Toggle Dark Mode</button>
+            <div>
+                <h4>Attention Seeker</h4>
+                <div id="menu-box">
+                    <button onclick="animator( 'animate__animated animate__bounce')">bounce</button>
+                    <button onclick="animator( 'animate__animated animate__flash')">flash</button>
+                    <button onclick="animator( 'animate__animated animate__pulse')">pulse</button>
+                    <button onclick="animator( 'animate__animated animate__rubberBand')">rubberBand</button>
+                    <button onclick="animator( 'animate__animated animate__shakeX')">shakeX</button>
+                    <button onclick="animator( 'animate__animated animate__shakeY')">shakeY</button>
+                    <button onclick="animator( 'animate__animated animate__headShake')">headShake</button>
+                    <button onclick="animator( 'animate__animated animate__swing')">swing</button>
+                    <button onclick="animator( 'animate__animated animate__tada')">tada</button>
+                    <button onclick="animator( 'animate__animated animate__wobble')">wobble</button>
+                    <button onclick="animator( 'animate__animated animate__jello')">jello</button>
+                    <button onclick="animator( 'animate__animated animate__heartBeat')">heartBeat</button>
+
+                </div>
+            </div>
+
+            <div>
+                <h4>Back entrances</h4>
+                <div id="menu-box">
+                    <button onclick="animator( 'animate__animated animate__backInDown')">backInDown</button>
+                    <button onclick="animator( 'animate__animated animate__backInUp')">backInUp</button>
+                    <button onclick="animator( 'animate__animated animate__backInLeft')">backInLeft</button>
+                    <button onclick="animator( 'animate__animated animate__backInRight')">backInRight</button>
+
+
+                </div>
+            </div>
+
+            <div>
+                <h4>Back exits</h4>
+                <div id="menu-box">
+                    <button onclick="animator( 'animate__animated animate__backOutDown')">backOutDown</button>
+                    <button onclick="animator( 'animate__animated animate__backOutUp')">backOutUp</button>
+                    <button onclick="animator( 'animate__animated animate__backOutLeft')">backOutLeft</button>
+                    <button onclick="animator( 'animate__animated animate__backOutRight')">backOutRight</button>
+
+
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="index.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Character Counter</title>
+
+</head>
+<body style="text-align:center; margin-top:100px;">
+
+    <h2>Type something</h2>
+
+    <textarea id="text" rows="5" cols="30" oninput="countChar()"></textarea>
+
+    <h3 id="count">Characters: 0</h3>
+
+    <script>
+        function countChar() {
+            let text = document.getElementById("text").value;
+            document.getElementById("count").innerText = "Characters: " + text.length;
+        }
+    </script>
+
+</body>
+</html>

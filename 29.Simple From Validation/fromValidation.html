@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <div id="container">
+        <div id="card">
+            <h1>Registration Now</h1>
+            <form id="signup" onsubmit="signup(event)" name="register" autocomplete="off">
+                <input type="text" name="firstname" placeholder="FirstName" required>
+                <input type="text" name="lastname" placeholder="LastName" required>
+                <input type="email" name="email" placeholder="example@email.com" required>
+                <input type="password" name="password" placeholder="********" required>
+                <button>Submit</button>
+            </form>
+        </div>
+    </div>
+
+
+    <script>
+        function signup(event) {
+            event.preventDefault();
+            var form = document.forms.register;
+            /* var firstname = form.elements.firstname;
+             var lastname = form.elements.lastname;
+             var email = form.elements.email;
+             var pass = form.elements.password;*/
+
+            /* console.log(
+                 firstname.value," ", lastname.value," ", email.value, " ",pass.value
+                 
+             );*/
+
+            user = {
+                firstname: form.elements.firstname.value,
+                latname: form.elements.lastname.value,
+                email: form.elements.email.value,
+                pass: form.elements.password.value,
+
+            }
+
+            console.table(user);
+        }
+    </script>
+</body>
+
+</html>

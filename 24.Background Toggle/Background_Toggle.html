@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Background Toggle (Dark / Light)</title>
+</head>
+
+<body style="text-align:center; margin-top:100px;">
+    <button onclick="toggleTheme()">Toggle Theme</button>
+
+    <script>
+        let dark = false;
+        function toggleTheme(){
+        if (dark) {
+            document.body.style.background = "white";
+            document.body.style.color = "black";
+            dark = false;
+        } else {
+            document.body.style.background = "black";
+            document.body.style.color = "white";
+            dark = true;
+        }
+    }
+    </script>
+</body>
+
+</html>

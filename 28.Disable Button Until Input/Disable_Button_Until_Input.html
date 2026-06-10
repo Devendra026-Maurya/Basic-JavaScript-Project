@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Disable Button Until Input</title>
+</head>
+
+<body style="text-align:center; margin-top:100px;">
+
+    <input type="text" oninput="checkInput()">
+    <button id="btn" disabled>Submit</button>
+
+    <script>
+        function checkInput() {
+            let value = document.querySelector("input").value;
+            let btn = document.getElementById("btn");
+
+            if (value.length > 0) {
+                btn.disabled = false;
+                
+            } else {
+                btn.disabled = true;
+            }
+        }
+    </script>
+
+</body>
+
+</html>

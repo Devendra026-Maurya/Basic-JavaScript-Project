@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.8.0/css/all.min.css">
+    <script src="https://html2canvas.hertzen.com/dist/html2canvas.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.25/jspdf.plugin.autotable.min.js"></script>
+    <script src="index.js"></script>
+</head>
+
+<body>
+    <div id="container">
+        <h1 id="title">Marksheet Creater</h1>
+        <div id="form-card" class="animate__animated animate__fadeIn ">
+
+            <form id="marksheet-form" >
+
+                <div id="horizontal">
+
+                    <div id="form-group">
+                        <label>School Logo</label>
+                        <input type="file" name="schoolLogo" accept="image/*" id="school-logo-input">
+                    </div>
+
+                    <div id="form-group">
+                        <label>School Name</label>
+                        <input type="text" name="schoolName" placeholder="Coding Institue" id="school-name-input">
+                    </div>
+
+                    <div id="form-group">
+                        <label>Tagline</label>
+                        <input type="text" name="tagline" placeholder="A creative school" id="tagline-input">
+                    </div>
+
+                </div>
+
+                <div id="horizontal">
+
+                    <div id="form-group">
+                        <label>Candidate's Image</label>
+                        <input type="file" name="candidateImage" accept="image/*" id="student-pic">
+                    </div>
+
+                    <div id="form-group">
+                        <label>Candidate's Name</label>
+                        <input type="text" name="candidateName" placeholder="Rohan" id="candidate-name-input">
+                    </div>
+
+                    <div id="form-group">
+                        <label>Father Name</label>
+                        <input type="text" name="fatherName" placeholder="Mr. Rohan kom" id="father-name-input">
+                    </div>
+
+                </div>
+
+                <div id="horizontal">
+
+                    <div id="form-group">
+                        <label>DOB</label>
+                        <input type="date" name="dob" id="dob-input">
+                    </div>
+
+                    <div id="form-group">
+                        <label>Gender</label>
+                        <select name="gender" id="gender-input">
+                            <option value="male">Male</option>
+                            <option value="female">Female</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+
+                    <div id="form-group">
+                        <label>Class</label>
+                        <input type="number" name="classes" placeholder="6th" id="class-input">
+                    </div>
+
+                    <div id="form-group">
+                        <label>Roll No</label>
+                        <input type="number" name="roll" placeholder="6" id="roll-input">
+                    </div>
+
+                </div>
+
+                <button type="button" id="add-subject">
+                    <i class="fa fa-plus"></i>
+                    Add Subjects</button>
+
+                <!--<div id="horizontal">Dynamically Create in JavaScript</div> -->
+                <div id="dynamic-area"></div>
+                <button id="generate" type="submit">
+                    <i class="fa fa-download"></i>
+                    Generate Your MarkSheet Now</button>
+            </form>
+
+
+        </div>
+
+
+        <div id="preview">
+
+            <table width="100%">
+                <tr>
+                    <th width="150">
+                        <img src="./school-logo.jpg" alt="" width="100%" id="school-pic-logo-input"
+                            crossorigin="anonymous">
+                    </th>
+                    <th align="center">
+                        <h1 id="school-name">Coding School</h1>
+                        <span id="tag">A Roam Institue Subsidiary Organisation ESTD 2019 As Coding Organisation</span>
+                    </th>
+
+                </tr>
+
+            </table>
+
+
+            <table width="100%">
+                <tr>
+                    <th width="150" rowspan="4">
+                        <img src="./avatar.avif" alt="" width="100%" id="student-pic-logo" crossorigin="anonymous">
+                    </th>
+                </tr>
+                <tr>
+                    <th width="200px">Student's Name</th>
+                    <td id="candidate-name">sham</td>
+                    <th width="200px">Father's Name</th>
+                    <td id="father-name">Mr.sham</td>
+                </tr>
+                <tr>
+                    <th width="200px">DOB</th>
+                    <td id="dob">00-00-00</td>
+                    <th width="200px">Gender</th>
+                    <td id="gender">Male</td>
+                </tr>
+                <tr>
+                    <th width="200px">Class</th>
+                    <td id="class">5</td>
+                    <th width="200px">Roll</th>
+                    <td id="roll">12</td>
+                </tr>
+
+            </table>
+
+
+
+            <table width="100%">
+                <tr>
+                    <th colspan="3">Subject</th>
+                    <th>FullMarks</th>
+                    <th colspan="2">ObtainMark</th>
+                </tr>
+
+                <tbody id="subject-body">
+
+                </tbody>
+
+
+                <tr>
+                    <th colspan="5" align="right">Total Marks</th>
+                    <th align="center" id="totals-marks">0</th>
+                </tr>
+
+                <tr>
+                    <th colspan="2" align="right">Grade</th>
+                    <th align="center" id="grade-marks">A</th>
+                    <th colspan="2" align="right">Percentage</th>
+                    <th align="center" id="percentage-marks">0%</th>
+                </tr>
+
+
+            </table>
+
+            <p id="copyright">&copy; coding | This App is Only for Learing Purpose</p>
+            <small id="">Commerical or illegal Purpose prohibited | All Right Reserved</small>
+
+        </div>
+    </div>
+</body>
+
+</html>

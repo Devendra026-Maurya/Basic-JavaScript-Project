@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.6.3/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+</head>
+
+<body>
+
+    <div id="container">
+        <div id="sidenav">
+            <div id="sidenav-menu">
+                <button id="register-btn" onclick="tab('register-btn','login-btn','register','login')">Register</button>
+                <button id="login-btn" onclick="tab('login-btn','register-btn','login','register')">Login</button>
+            </div>
+        </div>
+
+        <div id="section">
+            <nav id="topnav">
+                <div id="toolbar">
+                    <button onclick="toggle()" id="toggler">
+                        <i class="fa fa-bars"></i>
+                    </button>
+                    <h1 id="brand-name">Menu</h1>
+                </div>
+            </nav>
+
+            <div id="content">
+                <div id="register">
+                    <h1 id="label">Register</h1>
+                    <div id="card" class="animate__animated animate__fadeIn  ">
+                        <form name="registerForm" onsubmit="register(event)" autocomplete="off">
+                            <input type="text" placeholder="Fullname" name="fullname"
+                                oninput="onInputValidation(this,'fullname-message')">
+                            <p id="fullname-message"></p>
+                            <input type="email" placeholder="example@.com" name="email"
+                                oninput="onInputValidation(this,'email-message')">
+                            <p id="email-message"></p>
+
+                            <div id = "password-container">
+                                <input type="password"  id ="register-password"  placeholder="********" name="password"
+                                    oninput="onInputValidation(this,'password-message')">
+
+                                <button type="button" onclick="togglePassword('register-password','register-toggle-icon')">
+                                    <i class="fa fa-eye" id="register-toggle-icon"></i>
+                                </button>
+                            </div>
+
+                            <p id="password-message"></p>
+                            <button type="submit">Register Now</button>
+                        </form>
+                    </div>
+                </div>
+
+                <div id="login">
+                    <h1 id="label">Login</h1>
+                    <div id="card" class="animate__animated animate__fadeIn  ">
+                        <form name="loginForm" onsubmit="login(event)">
+
+                            <input type="email" placeholder="example@.com" name="email" oninput="onInputValidation(this,'login-email-message')">
+                             <p id="login-email-message"></p>
+                           <div id = "password-container">
+                                <input type="password"  id ="login-password"  placeholder="********" name="password"
+                                    oninput="onInputValidation(this,'login-password-message')">
+
+                                <button type="button" onclick=" togglePassword('login-password','login-toggle-icon')">
+                                    <i class="fa fa-eye" id="login-toggle-icon"></i>
+                                </button>
+                            </div>
+                             <p id="login-password-message"></p>
+                            <button type="submit">Login</button>
+                        </form>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="index.js"></script>
+    
+</body>
+
+</html>

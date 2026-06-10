@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Change Font Size</title>
+</head>
+
+<body style="text-align:center; margin-top:100px;">
+    <p id="text">Change my Font</p>
+    <button onclick="increase()">Increase</button>
+    <button onclick="decrease()">Decrease</button>
+
+    <script>
+        var size = 16;
+        function increase() {
+            size += 2;
+            document.getElementById("text").style.fontSize = size+"px";
+
+        }
+        function decrease() {
+            size -= 2;
+            document.getElementById("text").style.fontSize = size+"px";
+
+        }
+    </script>
+</body>
+
+</html>

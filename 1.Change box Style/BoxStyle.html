@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Change box style</title>
+    <style>
+        body {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+
+        }
+
+        div {
+            width: 200px;
+            height: 200px;
+            border: 1px solid #333;
+            margin-top: 200px;
+            margin-bottom: 15px;
+            transition: all 0.4s ease;
+        }
+
+
+        input {
+            width: 200px;
+            height: 30px;
+            border: 2px solid black;
+        }
+    </style>
+</head>
+
+<body>
+    <div></div>
+    <input type="text" onchange="boxstyle()">
+    <script>
+
+        var box = document.querySelector("div");
+        var input = document.querySelector("input");
+
+        input.addEventListener("input", () => {
+            box.style.borderRadius = input.value;
+            box.style.background = input.value;
+        });
+
+    </script>
+</body>
+
+</html>

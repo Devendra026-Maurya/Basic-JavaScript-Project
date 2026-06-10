@@ -1,0 +1,117 @@
+body {
+    padding: 0;
+    margin: 0;
+}
+
+#container {
+    background: rgb(233, 225, 225);
+    width: 75%;
+    height: 100vh;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 50px;
+    perspective: 1000px;
+}
+
+.card {
+    background-color: whitesmoke;
+    box-shadow: 0px 0px 8px 1px rgba(0, 0, 0, 0.1);
+    width: 300px;
+    padding: 15px 25px;
+    border: 1px solid #ccc;
+    transition: transform 0.8s;
+    transform-style: preserve-3d;
+}
+
+#container.flip .card:first-child {
+    transform: rotateY(180deg);
+}
+
+#container.flip .card:last-child {
+    transform: rotateY(0deg);
+}
+
+.card:last-child {
+    transform: rotateY(180deg);
+}
+
+.card h1 {
+    margin-bottom: 16px;
+    color: rgb(6, 71, 97);
+    font-family: sans-serif;
+}
+
+.signup {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.signup input {
+    border: 1px solid #ccc;
+    padding: 10px;
+}
+
+.signup button {
+    background-color: dodgerblue;
+    color: white;
+    padding: 10px;
+    border: none;
+    border-radius: 5px;
+    margin: 8px 0;
+}
+
+.card p {
+    text-align: center;
+    color: blue;
+    cursor: pointer;
+}
+
+#model {
+    position: absolute;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.8);
+    width: 100%;
+    top: 0;
+    left: 0;
+    display: none;
+    justify-content: center;
+    align-items: center;
+}
+
+#model-body {
+    width: 500px;
+    height: 300px;
+    background: white;
+    border-radius: 5px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    position: relative;
+}
+
+#check-icon {
+    font-size: 60px;
+    color: green;
+}
+
+#model-body h1 {
+    font-family: sans-serif;
+    color: #323232;
+}
+
+#close-icon {
+    border: none;
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: inherit;
+}
+
+#close-icon i {
+    font-size: 25px;
+}

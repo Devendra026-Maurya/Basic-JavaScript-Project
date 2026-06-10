@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PDF Reader</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            padding: 0;
+            margin: 0;
+            background: #ddd;
+        }
+
+        #container {
+            width: 75%;
+            height: 100vh;
+            background: white;
+            box-shadow: 0 0 10px 0 rgba(0, 0, 0, 0.2);
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+
+
+        }
+
+        #title {
+            font-family: sans-serif;
+
+        }
+
+        #pdf-frame {
+            width: 100%;
+            height: 100%;
+        }
+
+        #toolbar {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 24px;
+
+        }
+
+        #download {
+            border: none;
+            padding: 14px 24px;
+
+            font-size: 18px;
+            background-color: dodgerblue;
+            color: white;
+        }
+
+        #upload {
+            border: none;
+            padding: 14px 24px;
+
+            font-size: 18px;
+            background-color: deeppink;
+            color: white;
+            position: relative;
+
+        }
+
+        #file-upload {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+        }
+
+        #file-info {
+            display: flex;
+            gap: 20px;
+            font-family: sans-serif;
+            font-size: 18px;
+
+        }
+    </style>
+</head>
+
+<body>
+    <div id="container">
+        <h1 id="title">PDF Viewer</h1>
+        <div id="toolbar">
+            <button id="download">Downlaod PDF</button>
+            <button id="upload">
+                Upload PDF
+                <input type="file" accept=".pdf" id="file-upload">
+            </button>
+
+        </div>
+        <div id="file-info">
+            <p id="filename">No file Upload</p>
+            <p>|</p>
+            <p id="size">Size : 00.00 MB</p>
+        </div>
+        <iframe src="./Arihant Computer Aareness.pdf" frameborder="0" id="pdf-frame"></iframe>
+
+
+    </div>
+
+
+
+    <script>
+        var fileUploader = document.getElementById('file-upload');
+        var pdfFrame = document.getElementById('pdf-frame');
+        fileUploader.onchange = function () {
+            var file = fileUploader.files[0];
+            var url = URL.createObjectURL(file);
+            pdfFrame.src = url;
+
+            //show filename
+            var fileName = document.getElementById('filename');
+            fileName.innerHTML = file.name;
+
+            //file size
+             var fileSize = document.getElementById('size');
+            fileSize.innerHTML = "Size : " +((file.size/1000)/100).toFixed(2) + " MB";
+
+
+        }
+
+        var downloadBtn = document.getElementById('download');
+        downloadBtn.onclick = function () {
+
+            var url = pdfFrame.src;
+            var a = document.createElement('a');
+            a.href = url;
+            a.download = "demo.pdf";
+            a.click();
+            a.remove();
+
+        }
+
+    </script>
+</body>
+
+</html>

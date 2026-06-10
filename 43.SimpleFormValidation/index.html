@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simple Form Validation</title>
+
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" />
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.9.0/css/all.min.css" />
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div id="container">
+
+        <div class="card animate__animated animate__backInDown animate__faster">
+            <h1>Register Now</h1>
+            <form class="signup" onsubmit="signup(event)" autocomplete="off" name="register">
+                <input type="text" name="firstname" placeholder="firstname" required>
+                <input type="text" name="lastname" placeholder="lastname" required>
+                <input type="email" placeholder="example@gmail.com" name="email" required>
+                <input type="password" placeholder="*********" name="password" required>
+                <button>Submit</button>
+            </form>
+
+            <p onclick="flipCard()">Go to Login</p>
+        </div>
+
+        <div class="card animate__animated animate__fadeIn animate__slower">
+            <h1>Login</h1>
+            <form class="signup" onsubmit="signin(event)" autocomplete="off" name="login">
+                <input type="email" placeholder="example@gmail.com" name="email" required>
+                <input type="password" placeholder="*********" name="password" required>
+                <button>Submit</button>
+            </form>
+
+            <p onclick="flipCard()">Go to Signup</p>
+        </div>
+
+    </div>
+
+    <div id="model">
+        <div id="model-body">
+            <button id="close-icon" onclick="modelclose()">
+                <i class="fa fa-times-circle"></i>
+            </button>
+            <i class="fa fa-check-circle" id="check-icon"></i>
+            <h1 id="check-title">Success!</h1>
+        </div>
+    </div>
+
+    <script src="index.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Live Name Display</title>
+</head>
+<body style="text-align:center; margin-top:100px;">
+
+    <input type="text" placeholder="Enter Text" oninput="changeText()" >
+    <h1 id="text"></h1>
+
+    
+
+    <script>
+        function changeText(){
+
+            var text = document.querySelector("input").value;
+            document.getElementById("text").innerHTML = text;
+        }
+    </script>
+    
+</body>
+</html>

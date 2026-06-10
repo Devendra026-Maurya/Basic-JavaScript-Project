@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Question Answer Project</title>
+     <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<h1>MCQ Quiz</h1>
+
+<!-- Question 1 -->
+<div class="box">
+    <h3>1. Which language is used for web development?</h3>
+    <button onclick="correct('r1')">JavaScript</button>
+    <button onclick="wrong('r1')">C</button>
+    <button onclick="wrong('r1')">Java</button>
+    <button onclick="wrong('r1')">Python</button>
+    <p id="r1" class="result"></p>
+</div>
+
+<!-- Question 2 -->
+<div class="box">
+    <h3>2. Which tag is used for JavaScript?</h3>
+    <button onclick="wrong('r2')">&lt;java&gt;</button>
+    <button onclick="correct('r2')">&lt;script&gt;</button>
+    <button onclick="wrong('r2')">&lt;js&gt;</button>
+    <button onclick="wrong('r2')">&lt;code&gt;</button>
+    <p id="r2" class="result"></p>
+</div>
+
+<!-- Question 3 -->
+<div class="box">
+    <h3>3. Which symbol is used for comments in JavaScript?</h3>
+    <button onclick="wrong('r3')">##</button>
+    <button onclick="wrong('r3')">**</button>
+    <button onclick="correct('r3')">//</button>
+    <button onclick="wrong('r3')">&lt;!-- --&gt;</button>
+    <p id="r3" class="result"></p>
+</div>
+
+<!-- Question 4 -->
+<div class="box">
+    <h3>4. Which function shows a message box in JavaScript?</h3>
+    <button onclick="wrong('r4')">print()</button>
+    <button onclick="correct('r4')">alert()</button>
+    <button onclick="wrong('r4')">show()</button>
+    <button onclick="wrong('r4')">display()</button>
+    <p id="r4" class="result"></p>
+</div>
+
+<script src="index.js"></script>
+
+</body>
+</html>

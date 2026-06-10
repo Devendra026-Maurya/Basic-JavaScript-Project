@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reverse Text</title>
+</head>
+
+<body style="text-align:center; margin-top:100px;">
+
+    <input type="text" oninput="reverseText()">
+    <h2 id="result"></h2>
+
+    <script>
+        function reverseText() {
+            let text = document.querySelector("input").value;
+            let reversed = text.split("").reverse().join("");
+            document.getElementById("result").innerText = reversed;
+        }
+    </script>
+
+</body>
+
+</html>

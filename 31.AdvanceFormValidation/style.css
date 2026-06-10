@@ -1,0 +1,196 @@
+* {
+    padding: 0;
+    margin: 0;
+
+}
+
+body {
+    overflow-x: hidden;
+}
+
+#container {
+    background: #ddd;
+    height: 100vh
+}
+
+#sidenav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    background-color: darkmagenta;
+    width: 250px;
+    height: 100%;
+}
+
+#section {
+    background: white;
+    width: calc(100% - 250px);
+    height: 100vh;
+    margin-left: 250px;
+    overflow-x: hidden;
+    
+}
+
+#section #topnav {
+    position: fixed;
+    top: 0;
+    left: 250px;
+    width: calc(100% - 250px);
+    background: darkblue;
+    padding: 18px 24px;
+
+}
+
+#toggler {
+    width: 45px;
+    height: 45px;
+    border: none;
+    background: whitesmoke;
+    font-size: 24px;
+    border-radius: 50%;
+    display: none;
+}
+
+#toggler:hover {
+    background: lightslategray;
+    color: white;
+    transition: 0.5s;
+}
+
+#brand-name {
+    color: white;
+    font-family: sans-serif;
+    padding: 0;
+    margin: 0;
+}
+
+#toolbar {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+#sidenav-menu {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 12px;
+}
+
+#sidenav-menu button {
+    border: none;
+    padding: 10px 0;
+
+}
+
+#sidenav-menu button:hover {
+    cursor: pointer;
+    background: darkblue;
+    color: white;
+
+}
+
+#content {
+    padding: 80px 30px;
+}
+
+#login {
+    display: none;
+}
+
+#register-btn {
+    background-color: darkorange;
+    color: white;
+}
+
+
+#card {
+    width: 400px;
+    box-shadow: 0 0 10px 0 #ddd;
+    padding: 25px;
+    margin-left: 10px;
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+
+}
+
+input {
+    border: 1px solid #ccc;
+    padding: 12px;
+}
+input:focus{
+    outline-color: darkgoldenrod;
+}
+
+#label {
+    font-family: sans-serif;
+    margin-bottom: 10px;
+}
+
+form button[type="submit"] {
+    border: none;
+    padding: 15px 24px;
+    background: darkorange;
+    color: white;
+    width: fit-content;
+
+}
+
+#fullname-message,#email-message,#password-message,
+#login-email-message,#login-password-message{
+     display: none;
+     padding: 0;
+     margin: 0;
+     font-family: sans-serif;
+     font-weight: normal;
+     font-size: 15px;
+      
+}
+
+#password-container{
+    position: relative;
+    
+    
+}
+
+#password-container button{
+    position: absolute;
+    top: 7px;
+    right: 8px;
+    border: none;
+    background: whitesmoke;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+}
+#password-container input{
+    width: 94%;
+}
+
+@media(max-width:768px) {
+    #sidenav {
+        width: '0px';
+    }
+
+    #section,
+    #topnav {
+        width: 100%;
+    }
+
+    #section {
+        margin-left: '0px';
+    }
+
+    #section #topnav {
+        left: '0px';
+        width: 100%;
+    }
+
+    #toggler {
+        display: block;
+    }
+}

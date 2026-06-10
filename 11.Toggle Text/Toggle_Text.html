@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Toggle_Text</title>
+</head>
+<body style="text-align:center; margin-top:100px;">
+    <p id="text">Lorem ipsum dolor sit amet consectetur adipisicing elit. Impedit, exercitationem!</p>
+    <button onclick="toggleText()" id="btn">Hide</button>
+
+    <script>
+        function toggleText(){
+          var p = document.getElementById("text");
+          var btn = document.getElementById("btn");
+
+          if(p.style.display === "none"){
+            p.style.display ="block";
+            
+          }else{
+            p.style.display  = "none";
+            btn.innerText="show";
+          }
+           
+        }
+    </script>
+</body>
+</html>

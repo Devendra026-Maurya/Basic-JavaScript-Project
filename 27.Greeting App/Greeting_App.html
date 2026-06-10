@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Greeting App</title>
+</head>
+
+<body style="text-align:center; margin-top:100px;">
+    <h2 id="greet"></h2>
+
+    <script>
+        let hour = new Date().getHours();
+        let msg = "";
+
+        if (hour < 12) {
+            msg = "Good Morning";
+        } else if (hour < 18) {
+            msg = "Good Afternoon";
+        } else {
+            msg = "Good Evening";
+        }
+
+        document.getElementById("greet").innerText = msg;
+
+    </script>
+</body>
+
+</html>

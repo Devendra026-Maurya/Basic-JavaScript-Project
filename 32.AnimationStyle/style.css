@@ -1,0 +1,78 @@
+* {
+    font-family: sans-serif;
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+}
+
+#container {
+    background-color: red;
+    min-height: 100vh;
+    display: flex;
+}
+
+#section {
+    min-height: 100%;
+    background-color: bisque;
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+#sidenav {
+    width: 250px;
+    min-height: 100%;
+    background-color: burlywood;
+    padding: 30px 20px;
+
+
+}
+
+#sidenav #toggle-btn {
+    border: inherit;
+    background: rgb(169, 101, 12);
+    padding: 10px 25px;
+    border-radius: 8px;
+    color: white;
+}
+
+#title {
+    color: rgb(21, 21, 98);
+    font-size: 80px;
+    margin: 0;
+    padding: 0;
+}
+
+#desc {
+
+    color: orange;
+    font-size: 25px;
+    margin: 0;
+    padding: 0;
+}
+
+#sidenav h4 {
+    font-family: 20px;
+}
+
+#sidenav button {
+    border: none;
+    background: transparent;
+    font-size: 16px;
+}
+
+#sidenav button:hover {
+    cursor: pointer;
+}
+
+#menu-box {
+    display: flex;
+    flex-direction: column;
+    align-items: start;
+    gap: 8px;
+}

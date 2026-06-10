@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<body style="text-align:center; margin-top:100px;">
+
+<input type="number" id="num">
+<button onclick="find()">Find</button>
+
+<h2 id="result"></h2>
+
+<script>
+function find(){
+    let n = document.getElementById("num").value;
+
+    let square = n * n;
+    let cube = n * n * n;
+
+    document.getElementById("result").innerText =
+        "Square: " + square + " | Cube: " + cube;
+}
+</script>
+
+</body>
+</html>

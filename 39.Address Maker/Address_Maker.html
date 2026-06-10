@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Address_Maker</title>
+<meta charset="utf-8">
+<meta name="viweport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="Address_Maker.css"/>
+
+</head>
+<body>
+    
+	<header>
+	<h1>Address Maker</h1>
+	<p>An online Address Creater Tool</p>
+	</header>
+	
+	<hr> 
+	
+	<section>
+	<div id="addinfo">
+		<h2>Type Your Information Here</h2><br>
+		<form>
+		<label for="names">Name : </label><br>
+		<input type="text" id="names" name="names" class="namee" placeholder="enter name here"><br>
+		
+		<label for="mob">Mobile No : </label><br>
+		<input type="tel" id="mob" name="mob" placeholder="Enter Mobile No."><br>
+		
+		<label for="alt">Alternate Mob No : </label><br>
+		<input type="tel" id="alt" name="alt" placeholder="Enter Alt Mobile No"><br>
+		
+		<label for="other">S/O,W/O,D/O : </label><br>
+		<input type="text" id="other" name="other" placeholder="Your Father Name"><br>
+		
+		
+		<label for="emails">Email : </label><br>
+		<input type="email" id="emails" name="emails" placeholder="Email Adddress"><br>
+		
+		<label for="area">Address : </label><br>
+		<textarea id="area" name="area" rows="5" cols="52" placeholder="Enter some address"></textarea><br>
+		
+		<button type="button" id="btn" onclick="show()">Make</button>
+		</form>
+	</div>
+	</section>
+	
+	
+	<section id="detailinfo">
+		<div id="mobinfo">
+		 
+		</div>
+		<div id="addressinfo">
+ 
+		</div>
+		<div id="action">
+		
+		<button id="prints" onclick="pageprint()">Print</button>
+		<button id="bolds" onclick="pagebold()">Bold</button>
+		<button id="italics" onclick="pageitalic()">Italic</button>
+		<button id="undos" onclick="pageundo()">Undo</button>
+		
+		</div>
+	</section>
+
+
+<script>
+	
+	function show(){
+	 var a = document.getElementById("mob").value;
+	 var b = document.getElementById("alt").value;
+	 document.getElementById("mobinfo").innerHTML = a +"<br>"+ b;
+	 
+	 var c = document.getElementById("names").value;
+	 var d = document.getElementById("emails").value;
+	 var e = document.getElementById("other").value;
+	 var f = document.getElementById("area").value;
+	 document.getElementById("addressinfo").innerHTML = c +"<br>"+ d +"<br>"+ e +"<br>"+ f;
+	
+	 }
+      
+	  function pageprint(){
+	  window.print();
+	  }
+	 
+	 function pagebold(){
+	  var e = document.getElementById("addressinfo");
+	  e.style.fontWeight = "bold";
+	 }
+	 
+	 function pageitalic(){
+	  var g = document.getElementById("addressinfo");
+	  g.style.fontStyle = "Italic";
+	 }
+	  
+	 function pageundo(){
+	  var h = document.getElementById("addressinfo");
+	  h.style.fontWeight = "300";
+	  h.style.fontstyle = "normal";
+	 }
+</script>
+	 
+    
+    
+
+    
+   
+</body>
+</html>
+
